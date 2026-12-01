@@ -33,6 +33,13 @@ if (-not (Test-Path ".venv\Scripts\python.exe")) {
 
 .\.venv\Scripts\python.exe db\poblar.py
 
+# Aplicar migracion 003-normalizacion.sql (3FN/BCNF) si aun no se ha aplicado
+$yaNormalizada = docker compose exec -T db psql -U postgres -d ventas_industriales -tAc "SELECT EXISTS (SELECT 1 FROM information_schema.tables WHERE table_schema='public' AND table_name='modelo_producto');"
+if ($yaNormalizada.Trim() -ne "t") {
+    Write-Host "Aplicando migracion 003-normalizacion.sql (10 tablas en 3FN/BCNF)..." -ForegroundColor Cyan
+    docker compose exec -T db psql -U postgres -d ventas_industriales -v ON_ERROR_STOP=1 -f /scripts/003-normalizacion.sql
+}
+
 # 4. Iniciar la API local
 Write-Host "`n[3/3] Iniciando API en http://127.0.0.1:$($env:API_PORT) ..." -ForegroundColor Green
 Write-Host "Prueba en tu navegador: http://127.0.0.1:$($env:API_PORT)/salud" -ForegroundColor Green

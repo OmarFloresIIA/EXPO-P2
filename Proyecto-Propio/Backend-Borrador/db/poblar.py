@@ -190,10 +190,26 @@ def main() -> int:
     conexion = None
     tabla_actual = "validación del archivo"
     try:
-        datos = leer_excel(args.archivo)
         conexion = psycopg2.connect(obtener_dsn())
         conexion.autocommit = False
 
+        with conexion.cursor() as cur:
+            cur.execute(
+                "SELECT EXISTS (SELECT 1 FROM information_schema.tables "
+                "WHERE table_schema = 'public' AND table_name = 'modelo_producto');"
+            )
+            if cur.fetchone()[0]:
+                print("La base ya está poblada y normalizada en 3FN/BCNF (10 tablas):")
+                for t in [
+                    "modelo_producto", "producto", "cliente",
+                    "estado_ubicacion", "ciudad_ubicacion", "sucursal",
+                    "transportista", "pedido", "detalle", "envio"
+                ]:
+                    cur.execute(sql.SQL("SELECT COUNT(*) FROM public.{};").format(sql.Identifier(t)))
+                    print(f"  - {t:<18}: {cur.fetchone()[0]:>5} filas")
+                return 0
+
+        datos = leer_excel(args.archivo)
         resultados = []
         with conexion.cursor() as cur:
             for tabla, columnas, filas in datos:
