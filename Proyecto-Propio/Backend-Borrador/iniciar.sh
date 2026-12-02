@@ -7,10 +7,14 @@ if [ ! -f ".env" ]; then
   echo "Se creo .env desde .env.example (puedes cambiar las claves cuando gustes)."
 fi
 
-# Cargar variables de .env (quitando posibles retornos de carro \r de Windows)
+# Cargar variables de .env (funciona en macOS, Linux y Git Bash)
 set -a
-# shellcheck disable=SC1091
-source <(tr -d '\r' < .env)
+while IFS='=' read -r k v; do
+  case "$k" in
+    ""|\#*) continue ;;
+  esac
+  export "$k=${v%$'\r'}"
+done < .env
 set +a
 
 # 2. Levantar PostgreSQL en Docker
@@ -29,12 +33,24 @@ done
 # 3. Preparar Python, cargar datos y aplicar migracion 003 (3FN/BCNF)
 echo ""
 echo "[2/3] Preparando entorno Python y cargando datos..."
-if [ ! -f ".venv/Scripts/python.exe" ]; then
-  python -m venv .venv
-  .venv/Scripts/python.exe -m pip install -r backend/requirements.txt
+PY_SYS="python3"
+command -v python3 >/dev/null 2>&1 || PY_SYS="python"
+
+if [ -f ".venv/bin/python" ]; then
+  VENV_PY=".venv/bin/python"
+elif [ -f ".venv/Scripts/python.exe" ]; then
+  VENV_PY=".venv/Scripts/python.exe"
+else
+  "$PY_SYS" -m venv .venv
+  if [ -f ".venv/bin/python" ]; then
+    VENV_PY=".venv/bin/python"
+  else
+    VENV_PY=".venv/Scripts/python.exe"
+  fi
+  "$VENV_PY" -m pip install -r backend/requirements.txt
 fi
 
-.venv/Scripts/python.exe db/poblar.py
+"$VENV_PY" db/poblar.py
 
 YA_NORM=$(MSYS_NO_PATHCONV=1 docker compose exec -T db psql -U postgres -d ventas_industriales -tAc "SELECT EXISTS (SELECT 1 FROM information_schema.tables WHERE table_schema='public' AND table_name='modelo_producto');" | tr -d '[:space:]')
 if [ "$YA_NORM" != "t" ]; then
@@ -46,4 +62,4 @@ fi
 echo ""
 echo "[3/3] Iniciando API en http://127.0.0.1:${API_PORT:-5000} ..."
 echo "Prueba en tu navegador: http://127.0.0.1:${API_PORT:-5000}/salud"
-.venv/Scripts/python.exe backend/app.py
+"$VENV_PY" backend/app.py
