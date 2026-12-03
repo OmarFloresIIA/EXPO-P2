@@ -61,5 +61,5 @@ fi
 # 4. Iniciar la API local
 echo ""
 echo "[3/3] Iniciando API en http://127.0.0.1:${API_PORT:-5000} ..."
-echo "Prueba en tu navegador: http://127.0.0.1:${API_PORT:-5000}/salud"
+echo "Prueba en tu navegador: http://127.0.0.1:${API_PORT:-5000}/estado"
 "$VENV_PY" backend/app.py

@@ -871,7 +871,7 @@
             badge.textContent = "Conectando...";
 
             try {
-                const res = await fetch(obtenerBaseUrl() + "/salud", { headers: HEADERS_API });
+                const res = await fetch(obtenerBaseUrl() + "/estado", { headers: HEADERS_API });
                 const data = await res.json();
                 if (!res.ok || !data.ok) throw new Error(data.error || "Error de conexión");
 

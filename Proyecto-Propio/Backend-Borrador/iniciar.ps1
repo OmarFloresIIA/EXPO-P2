@@ -42,5 +42,5 @@ if ($yaNormalizada.Trim() -ne "t") {
 
 # 4. Iniciar la API local
 Write-Host "`n[3/3] Iniciando API en http://127.0.0.1:$($env:API_PORT) ..." -ForegroundColor Green
-Write-Host "Prueba en tu navegador: http://127.0.0.1:$($env:API_PORT)/salud" -ForegroundColor Green
+Write-Host "Prueba en tu navegador: http://127.0.0.1:$($env:API_PORT)/estado" -ForegroundColor Green
 .\.venv\Scripts\python.exe backend\app.py

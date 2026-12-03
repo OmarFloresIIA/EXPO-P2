@@ -31,8 +31,8 @@ def conectar_bd():
     )
 
 
-@app.get("/salud")
-def salud():
+@app.get("/estado")
+def estado():
     try:
         with conectar_bd() as conn, conn.cursor() as cur:
             cur.execute("SELECT COUNT(*) FROM cliente;")

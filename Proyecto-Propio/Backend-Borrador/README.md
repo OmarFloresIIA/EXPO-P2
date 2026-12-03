@@ -18,7 +18,7 @@ Eso hace todo automáticamente:
 3. Carga los 2,702 registros del Excel (sin duplicarlos si lo corres otra vez).
 4. Enciende la API en `http://127.0.0.1:5000`.
 
-Comprueba que funciona abriendo `http://127.0.0.1:5000/salud` en tu navegador.
+Comprueba que funciona abriendo `http://127.0.0.1:5000/estado` en tu navegador.
 
 ## 2. Conectar en pgAdmin
 En pgAdmin haz clic derecho en **Servers -> Register -> Server** y pon:
