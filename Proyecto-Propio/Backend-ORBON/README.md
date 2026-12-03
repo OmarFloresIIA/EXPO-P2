@@ -1,4 +1,4 @@
-# Proyecto propio — Backend y Base de Datos (Borrador)
+# Proyecto propio — Backend y Base de Datos (ORBON)
 
 Esta carpeta tiene solo lo necesario para levantar PostgreSQL, cargar los datos y conectar la página web mediante una API local.
 

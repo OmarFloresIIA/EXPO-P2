@@ -16,23 +16,24 @@
 - **Evidencia del registro en la BD:** `[PEGAR_AQUI_RUTA_O_IMAGEN_DE_LA_CAPTURA]`
 
 ### Esquema y scripts de base de datos (10 tablas en 3FN / BCNF)
-- **Esquema inicial (7 tablas base):** [01-esquema.sql](./Proyecto-Propio/Backend-Borrador/db/init/01-esquema.sql)
-- **Migración 1 (Dominios y CHECK):** [02-dominios.sql](./Proyecto-Propio/Backend-Borrador/db/init/02-dominios.sql)
-- **Migración 2 (Integridad referencial compuesta):** [03-referencias.sql](./Proyecto-Propio/Backend-Borrador/db/init/03-referencias.sql)
+- **Esquema inicial (7 tablas base):** [01-esquema.sql](./Proyecto-Propio/Backend-ORBON/db/init/01-esquema.sql)
+- **Migración 1 (Dominios y CHECK):** [02-dominios.sql](./Proyecto-Propio/Backend-ORBON/db/init/02-dominios.sql)
+- **Migración 2 (Integridad referencial compuesta):** [03-referencias.sql](./Proyecto-Propio/Backend-ORBON/db/init/03-referencias.sql)
 - **Migración 3 (Normalización a 3FN / BCNF — 10 tablas):** [003-normalizacion.sql](./Trabajo-Recopilado/PRACTICA678-DB/practica6-8/migraciones/003-normalizacion.sql)
-- **Usuarios y permisos:** [permisos.sql](./Proyecto-Propio/Backend-Borrador/db/scripts/permisos.sql)
-- **Carga de datos (COPY en transacción + normalización):** [poblar.py](./Proyecto-Propio/Backend-Borrador/db/poblar.py) y [base_datos_pedidos2.xlsx](./Proyecto-Propio/Backend-Borrador/db/base_datos_pedidos2.xlsx)
-- **Backend / API local (Flask):** [app.py](./Proyecto-Propio/Backend-Borrador/backend/app.py)
+- **Usuarios y permisos:** [permisos.sql](./Proyecto-Propio/Backend-ORBON/db/scripts/permisos.sql)
+- **Carga de datos (COPY en transacción + normalización):** [poblar.py](./Proyecto-Propio/Backend-ORBON/db/poblar.py) y [base_datos_pedidos2.xlsx](./Proyecto-Propio/Backend-ORBON/db/base_datos_pedidos2.xlsx)
+- **Guía de consultas en pgAdmin 4:** [CONSULTAS_PGADMIN.md](./Proyecto-Propio/CONSULTAS_PGADMIN.md)
+- **Backend / API local (Flask):** [app.py](./Proyecto-Propio/Backend-ORBON/backend/app.py)
 
 ### Instrucciones rápidas para ejecutarlo localmente
-Con Docker Desktop abierto, entra a `Proyecto-Propio/Backend-Borrador` en PowerShell y ejecuta un solo comando:
+Con Docker Desktop abierto, entra a `Proyecto-Propio/Backend-ORBON` en PowerShell (Windows) o Terminal (macOS) y ejecuta un solo comando:
 
 ```powershell
-cd Proyecto-Propio\Backend-Borrador
+cd Proyecto-Propio\Backend-ORBON
 .\iniciar.ps1
 ```
 
-Esto levanta PostgreSQL 17 en el puerto `5434`, aplica el esquema, migraciones (incluyendo `003-normalizacion.sql`) y permisos, carga los 2,702 registros del Excel y enciende la API en `http://127.0.0.1:5000`. Para conectar la web pública con la laptop se ejecuta `ngrok http 5000`. Más detalles en [Proyecto-Propio/Backend-Borrador/README.md](./Proyecto-Propio/Backend-Borrador/README.md).
+Esto levanta PostgreSQL 17 en el puerto `5434`, aplica el esquema, migraciones (incluyendo `003-normalizacion.sql`) y permisos, carga los 2,702 registros del Excel y enciende la API en `http://127.0.0.1:5000` (o `5001` en macOS). Para conectar la web pública se ejecuta `ngrok http 5000` (o `127.0.0.1:5001` en macOS). Más detalles en [Proyecto-Propio/Backend-ORBON/README.md](./Proyecto-Propio/Backend-ORBON/README.md).
 
 ### Práctica integrada 6, 7 y 8 (Completa)
 - **Normalización (Dependencias funcionales, cierres, $F_{\min}$, 3FN y BCNF):** [normalizacion.md](./Trabajo-Recopilado/PRACTICA678-DB/practica6-8/normalizacion.md)
@@ -91,9 +92,9 @@ Guía completa del repositorio en [Proyecto-Asignado/README.md](./Proyecto-Asign
    - **Cómo comprobaríamos que funciona:** Comparar las obras marcadas con C1 antes y después del ajuste para comprobar que disminuyen las falsas alertas concentradas en 2024 y 2025.
 
 ### Presentación utilizada
-- **Presentación en PDF:** [Presentacion_Borrador/presentacion.pdf](./Presentacion_Borrador/presentacion.pdf)
-- **Código fuente en LaTeX (Beamer):** [Presentacion_Borrador/presentacion.tex](./Presentacion_Borrador/presentacion.tex)
-- **Guía rápida de exposición:** [Presentacion_Borrador/GUIA_RAPIDA.md](./Presentacion_Borrador/GUIA_RAPIDA.md)
+- **Presentación en PDF:** [Presentacion_ORBON/presentacion.pdf](./Presentacion_ORBON/presentacion.pdf)
+- **Código fuente en LaTeX (Beamer):** [Presentacion_ORBON/presentacion.tex](./Presentacion_ORBON/presentacion.tex)
+- **Guía rápida de exposición:** [Presentacion_ORBON/GUIA_RAPIDA.md](./Presentacion_ORBON/GUIA_RAPIDA.md)
 
 ### Aportaciones de cada integrante
 
