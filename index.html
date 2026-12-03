@@ -781,10 +781,14 @@
         let ultimoBotonModal = null;
         let ultimoBotonConexion = null;
 
-        // Permite pasar ?api=https://... en la URL o recuperar la dirección guardada
-        const queryApi = new URLSearchParams(window.location.search).get("api");
+        // Permite pasar ?api=https://... en la URL, lo guarda y limpia la barra de direcciones
+        const paramsUrl = new URLSearchParams(window.location.search);
+        const queryApi = paramsUrl.get("api");
         if (queryApi) {
             localStorage.setItem("orbon_api_url", queryApi.trim().replace(/\/+$/, ""));
+            paramsUrl.delete("api");
+            const urlLimpia = window.location.pathname + (paramsUrl.toString() ? "?" + paramsUrl.toString() : "") + window.location.hash;
+            window.history.replaceState({}, document.title, urlLimpia);
         }
         const savedUrl = localStorage.getItem("orbon_api_url");
         if (savedUrl) {
